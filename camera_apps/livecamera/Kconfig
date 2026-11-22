@@ -1,0 +1,34 @@
+
+config CAMERA_APPS_LIVECAMERA
+	tristate "JPEG camera over USB CDC"
+	depends on VIDEO_STREAM && CDCACM && !CDCACM_CONSOLE
+	default n
+	---help---
+		Enable the livecamera app
+
+if CAMERA_APPS_LIVECAMERA
+
+config CAMERA_APPS_LIVECAMERA_AUTOSTART
+	bool "Start camera automatically at boot"
+	depends on SYSTEM_NSH
+	default n
+	---help---
+		Start livecamera as a background task before entering NSH.
+		The application waits for the USB CDC viewer before capturing.
+
+config CAMERA_APPS_LIVECAMERA_PROGNAME
+	string "Program name"
+	default "livecamera"
+	---help---
+		This is the name of the program that will be used when the NSH ELF
+		program is installed.
+
+config CAMERA_APPS_LIVECAMERA_PRIORITY
+	int "livecamera task priority"
+	default 100
+
+config CAMERA_APPS_LIVECAMERA_STACKSIZE
+	int "livecamera stack size"
+	default 4096
+
+endif

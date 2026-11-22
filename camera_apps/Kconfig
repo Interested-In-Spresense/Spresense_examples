@@ -1,0 +1,7 @@
+config SPRESENSE_HOME
+	string
+	option env="SPRESENSE_HOME"
+
+menu "Camera applications"
+source "$SPRESENSE_HOME/livecamera/Kconfig"
+endmenu
