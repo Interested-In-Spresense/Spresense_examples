@@ -1,7 +1,15 @@
 /*
+ * livecamera_main.c - Spresense JPEG camera over USB CDC
+ *
+ * Captures JPEG images from ISX019 camera and sends them via USB CDC
+ * in a simple frame protocol: "SPRS" + size (4 bytes) + JPEG + "END\n"
+ *
  * Camera and USB CDC flow adapted from NuttX examples:
  * apps/examples/camera/camera_main.c
  * apps/examples/usbserial/usbserial_main.c
+ *
+ * Author: Interested-In-Spresense
+ * Copyright (c) 2026
  *
  * Licensed to the Apache Software Foundation (ASF) under one or more
  * contributor license agreements. See the NOTICE file distributed with
