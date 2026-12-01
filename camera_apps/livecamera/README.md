@@ -63,8 +63,6 @@ PC側ビューアがUSBポート開放＆DTR有効化
 
 ## ビルド方法
 
-詳細なビルド手順については、[README.md](../README.md) を参照してください。
-
 ### SDK の配置
 
 このプロジェクトでは、Spresense SDK は以下の位置に配置することを想定しています：
@@ -72,13 +70,13 @@ PC側ビューアがUSBポート開放＆DTR有効化
 ```
 Spresense_examples/
 ├── camera_apps/
-│   ├── build.sh
 │   └── livecamera/
-└── spresense/                 ← SDK をここに配置
+│       └── build.sh       ← ここ
+└── spresense/             ← SDK をここに配置（../../spresense）
     └── sdk/
 ```
 
-**デフォルト動作**: SDK が `../spresense/` にある場合、特に設定は不要です。
+**デフォルト動作**: SDK が `../../spresense/` にある場合、特に設定は不要です。
 
 **カスタム位置**: SDK を別の場所に配置した場合は、`SPRESENSE_SDK_HOME` 環境変数で指定してください：
 
@@ -89,7 +87,7 @@ bash build.sh
 
 ### クイックスタート
 
-camera_apps フォルダで以下を実行します：
+livecamera フォルダで以下を実行します：
 
 ```bash
 bash build.sh
@@ -108,8 +106,8 @@ bash build.sh
 
 ```bash
 export PATH="$HOME/spresenseenv/usr/bin:$PATH"
-export SPRESENSE_HOME="$(pwd)/camera_apps"
-cd spresense/sdk
+export SPRESENSE_HOME="$(pwd)/.."
+cd ../../spresense/sdk
 make -j4
 ```
 
@@ -138,7 +136,7 @@ make -j4
 ビルド後に `make menuconfig` で対話的に設定を変更できます：
 
 ```bash
-cd spresense/sdk
+cd ../../spresense/sdk
 make menuconfig
 ```
 
